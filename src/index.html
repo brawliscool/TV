@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;" />
+  <title>TV Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-dot"></span><span>TV</span></div>
+
+      <nav class="nav" aria-label="Library sections">
+        <button class="nav-item active" data-filter="all"><span>⌂</span> Home</button>
+        <button class="nav-item" data-filter="movie"><span>▶</span> Movies</button>
+        <button class="nav-item" data-filter="show"><span>▣</span> Shows</button>
+        <button class="nav-item" data-filter="book"><span>▤</span> Books</button>
+      </nav>
+
+      <div class="side-divider"></div>
+      <div class="side-label">Library</div>
+      <button class="side-action" id="addFolderBtn">＋ Add folder</button>
+      <button class="side-action" id="rescanBtn">↻ Rescan</button>
+
+      <div class="folder-card" id="folderCard">
+        <div class="folder-label">Current folder</div>
+        <div class="folder-name" id="folderName">Nothing connected</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search your library" autocomplete="off" />
+        </div>
+        <select id="sortSelect" aria-label="Sort library">
+          <option value="recent">Recently added</option>
+          <option value="az">A–Z</option>
+          <option value="za">Z–A</option>
+          <option value="size">Largest files</option>
+        </select>
+        <button class="icon-button" id="addTopBtn" title="Add folder">＋</button>
+        <div class="avatar">J</div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <div class="eyebrow">YOUR PERSONAL MEDIA SPACE</div>
+          <h1>Everything you downloaded.<br />One beautiful library.</h1>
+          <p>Movies, shows and books stay on your computer. TV simply organizes them and gets you back into what you love.</p>
+          <div class="hero-actions">
+            <button class="primary" id="heroAddBtn">Choose media folder</button>
+            <button class="secondary" id="heroBrowseBtn">Browse library</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="poster p1"><span>FILM</span></div>
+          <div class="poster p2"><span>BOOK</span></div>
+          <div class="poster p3"><span>SERIES</span></div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Library stats">
+        <div><strong id="statAll">0</strong><span>Items</span></div>
+        <div><strong id="statMovies">0</strong><span>Movies</span></div>
+        <div><strong id="statShows">0</strong><span>Episodes</span></div>
+        <div><strong id="statBooks">0</strong><span>Books</span></div>
+      </section>
+
+      <section class="library-section" id="librarySection">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" id="sectionEyebrow">LIBRARY</div>
+            <h2 id="sectionTitle">Recently added</h2>
+          </div>
+          <div class="count" id="resultCount">0 items</div>
+        </div>
+
+        <div class="media-grid" id="mediaGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">▰</div>
+          <h3>Your library is ready for media.</h3>
+          <p>Choose the folder where you keep downloaded movies, shows, or books.</p>
+          <button class="primary" id="emptyAddBtn">Choose folder</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
