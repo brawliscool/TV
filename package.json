@@ -1,0 +1,13 @@
+{
+  "name": "tv-personal-library",
+  "version": "0.1.0",
+  "description": "A private desktop library for downloaded movies, shows, and books.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^38.0.0"
+  }
+}
